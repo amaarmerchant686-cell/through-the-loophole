@@ -53,7 +53,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
         <h1>Through the Loophole</h1>
         <p>My family is from Mumbai. I grew up in Dubai, and now I study finance at Babson. I came to African American history from the outside, through a phone screen in 2020.</p>
         <p>This is my lieu de mémoire: five things from my own life, each tied to something we read this semester.</p>
-        <p class="by">LTA 2010 · Professor Swanson · Fall 2026</p>
+        <p class="by">Professor Swanson · Fall 2026</p>
         <button class="go" id="start">Walk through the exhibit →</button><span class="gohint">Use ← → arrow keys · sound on</span>
       </div>
       <svg class="map" viewBox="0 0 520 380" role="img" aria-label="Map of Amaar's route: Mumbai, then Dubai, then Babson College near Boston">
@@ -236,7 +236,7 @@ function build(){
     const fh=Math.min(FW*.9,wallH*.66);
     e.innerHTML=`<div class="light"></div><div class="fr" style="height:${fh}px">${IMG2[o.id].replace(/id="b"/,'id="bw'+i+'"').replace(/href="#b"/g,'href="#bw'+i+'"').replace(/id="sky"/,'id="skw'+i+'"').replace(/url\(#sky\)/,'url(#skw'+i+')')}</div><div class="tag"><b>${i+1}</b></div>`;
     e.querySelector('.tag').append(document.createTextNode(o.title));world.appendChild(e)});
-  const s2=P('div');s2.className='sign';s2.style.left=(START+STEP*O2.length+60)+'px';s2.innerHTML='<h2>Thank you for walking through.</h2><p>— Amaar Merchant · LTA 2010</p>';world.appendChild(s2);
+  const s2=P('div');s2.className='sign';s2.style.left=(START+STEP*O2.length+60)+'px';s2.innerHTML='<h2>Thank you for walking through.</h2><p>— Amaar Merchant</p>';world.appendChild(s2);
   const me=P('div');me.id='me';me.innerHTML=`<svg viewBox="0 0 70 150"><g class="lg l1"><rect x="29" y="92" width="11" height="52" rx="5" fill="#1f2a44"/><rect x="26" y="138" width="20" height="9" rx="4" fill="#111"/></g><g class="lg l2"><rect x="31" y="92" width="11" height="52" rx="5" fill="#2a3757"/><rect x="28" y="138" width="20" height="9" rx="4" fill="#222"/></g><g class="bd"><rect x="20" y="40" width="32" height="58" rx="12" fill="#f26b4f"/><rect x="40" y="48" width="10" height="38" rx="5" fill="#d9573d"/><circle cx="36" cy="24" r="15" fill="#8d5a3b"/><path d="M21 22 Q24 6 38 8 Q52 9 51 22 Q45 14 36 15 Q27 16 21 22Z" fill="#1b1410"/></g></svg>`;world.appendChild(me);
   px=Math.min(Math.max(px||W*.3,60),LEN-60);place();
 }
@@ -244,22 +244,22 @@ function place(){const me=document.getElementById('me');me.style.left=px+'px';co
 // sound
 let ac=null,master=null,on=true;
 function audio(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
-  const n=noiseBuf(4),src=ac.createBufferSource();src.buffer=n;src.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=300;const g=ac.createGain();g.gain.value=.05;src.connect(f).connect(g).connect(master);src.start();
-  [110,164.8,220].forEach((fr,k)=>{const o=ac.createOscillator();o.frequency.value=fr;const gg=ac.createGain();gg.gain.value=.012/(k+1);o.connect(gg).connect(master);o.start()})}catch(e){ac=null}}
+  const n=noiseBuf(4),src=ac.createBufferSource();src.buffer=n;src.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=160;const g=ac.createGain();g.gain.value=.09;src.connect(f).connect(g).connect(master);src.start();
+  [41.2,55,82.4].forEach((fr,k)=>{const o=ac.createOscillator();o.frequency.value=fr;const gg=ac.createGain();gg.gain.value=.03/(k+1);o.connect(gg).connect(master);o.start()})}catch(e){ac=null}}
 function noiseBuf(sec){const b=ac.createBuffer(1,ac.sampleRate*sec,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3.5}return b}
 function wnoise(sec){const b=ac.createBuffer(1,ac.sampleRate*sec,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
 function env(node,t,a,peak,dec){const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec);node.connect(g).connect(master);return g}
 function tone(f,t,peak,dec,type='sine'){const o=ac.createOscillator();o.type=type;o.frequency.value=f;env(o,t,.005,peak,dec);o.start(t);o.stop(t+dec+.1)}
 function burst(t,f,q,peak,dec){const s=ac.createBufferSource();s.buffer=wnoise(dec+.05);const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;s.connect(bp);env(bp,t,.003,peak,dec);s.start(t)}
-function step(){if(!ac||!on)return;burst(ac.currentTime,700+Math.random()*500,1.2,.35,.09)}
+function step(){if(!ac||!on)return;burst(ac.currentTime,180+Math.random()*120,1.4,.7,.14);tone(55+Math.random()*10,ac.currentTime,.25,.12)}
 const SIG={
- phone:t=>{tone(1318,t,.14,.25);tone(1760,t+.16,.14,.4)},
- passport:t=>{tone(70,t,.5,.25,'sine');burst(t,400,.8,.5,.12);tone(65,t+.35,.35,.2);burst(t+.35,380,.8,.35,.1)},
- dubai:t=>{for(let k=0;k<5;k++){const tt=t+k*.42+Math.random()*.08;tone(2400+Math.random()*300,tt,.08,.18,'triangle');burst(tt,3000,6,.12,.08)}burst(t,250,.5,.08,2)},
- school:t=>{for(let k=0;k<6;k++){const tt=t+k*.22;[1046,2093*1.003,3136].forEach((f,j)=>tone(f,tt,.09/(j+1),.6))}},
- bandra:t=>{const s=ac.createBufferSource();s.buffer=wnoise(4.5);const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(400,t);f.frequency.linearRampToValueAtTime(1400,t+1.6);f.frequency.linearRampToValueAtTime(300,t+4.2);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+1.6);g.gain.linearRampToValueAtTime(0,t+4.3);s.connect(f).connect(g).connect(master);s.start(t);tone(523,t+.2,.05,1.6);tone(784,t+.2,.04,1.6)}
+ phone:t=>{tone(392,t,.14,.5);tone(523,t+.22,.14,.8)},
+ passport:t=>{tone(48,t,.7,.4,'sine');burst(t,220,.8,.6,.16);tone(44,t+.4,.55,.35);burst(t+.4,200,.8,.45,.14)},
+ dubai:t=>{for(let k=0;k<5;k++){const tt=t+k*.42+Math.random()*.08;tone(700+Math.random()*120,tt,.09,.3,'triangle');burst(tt,1200,5,.14,.1);tone(60,tt,.18,.25)}burst(t,120,.5,.12,2.4)},
+ school:t=>{for(let k=0;k<6;k++){const tt=t+k*.22;[392,784*1.003,1176].forEach((f,j)=>tone(f,tt,.1/(j+1),1.1))}},
+ bandra:t=>{const s=ac.createBufferSource();s.buffer=wnoise(4.5);const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(180,t);f.frequency.linearRampToValueAtTime(700,t+1.6);f.frequency.linearRampToValueAtTime(140,t+4.2);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+1.6);g.gain.linearRampToValueAtTime(0,t+4.3);s.connect(f).connect(g).connect(master);s.start(t);tone(131,t+.2,.07,2.6);tone(196,t+.2,.05,2.6)}
 };
-function arrive(i){if(!ac||!on)return;const t=ac.currentTime+.02;tone(659,t,.05,1.2);(SIG[O2[i].id]||(()=>{}))(t+.25)}
+function arrive(i){if(!ac||!on)return;const t=ac.currentTime+.02;tone(196,t,.12,2.2);tone(98,t,.1,2.4);(SIG[O2[i].id]||(()=>{}))(t+.25)}
 function showCard(i){if(i<0){card.classList.remove('on');return}const o=O2[i];card.innerHTML='';const n=P('div');n.className='n';n.textContent=o.n;const h=P('h3');h.textContent=o.title;const p=P('p');p.textContent=o.lead;const c=P('div');c.className='c';c.textContent='From the class: '+o.text;const w=P('p');w.className='w';w.textContent=o.why;card.append(n,h,p,c,w);card.classList.add('on')}
 function loop(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);last=now;
   const d=(keys.ArrowRight||keys.d||keys.D||keys.pr?1:0)-(keys.ArrowLeft||keys.a||keys.A||keys.pl?1:0);
