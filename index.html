@@ -29,7 +29,12 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 
 <style>
 .hero{background:var(--navy);color:#fff}
-.hero h1{font-size:clamp(44px,7vw,84px);margin-bottom:14px}
+.hero h1{font-size:clamp(44px,6.5vw,80px);margin-bottom:16px}
+.hi{font-size:18px;color:#ffb39f!important;font-weight:600;margin:0 0 8px!important}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.map{width:100%;height:auto;display:block}
+@media(max-width:800px){.top{grid-template-columns:minmax(0,1fr)}}
+.hero p{margin-bottom:12px!important}
 .hero p{max-width:620px;font-size:19px;color:#dcefec;margin:0 0 6px}
 .hero .by{font-size:15px;color:#9ccbc6;margin-top:16px}
 .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:40px}
@@ -42,9 +47,31 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 </style>
 <header class="band hero">
   <div class="wrap">
-    <h1>Through the Loophole</h1>
-    <p>Harriet Jacobs watched the world through a hole the size of an inch. I came to this history from far away, looking in too. These are five things from my own life, each one tied to something we read this semester.</p>
-    <p class="by">Amaar Merchant · LTA 2010 · Professor Swanson · A lieu de mémoire</p>
+    <div class="top">
+      <div>
+        <p class="hi">Hi, I'm Amaar Merchant.</p>
+        <h1>Through the Loophole</h1>
+        <p>My family is from Mumbai. I grew up in Dubai, and now I study finance at Babson. I came to African American history from the outside, through a phone screen in 2020.</p>
+        <p>This is my lieu de mémoire: five things from my own life, each tied to something we read this semester.</p>
+        <p class="by">LTA 2010 · Professor Swanson · Fall 2026</p>
+      </div>
+      <svg class="map" viewBox="0 0 520 380" role="img" aria-label="Map of Amaar's route: Mumbai, then Dubai, then Babson College near Boston">
+        <rect width="520" height="380" rx="16" fill="#0b3a3d"/>
+        <g stroke="#ffffff14" stroke-width="1"><path d="M0 70H520M0 140H520M0 210H520M0 280H520M0 350H520M80 0V380M180 0V380M280 0V380M380 0V380M480 0V380"/></g>
+        <path d="M60 150 Q70 120 100 115 Q130 118 140 140 Q150 175 120 200 Q95 210 80 190 Q60 175 60 150Z" fill="#ffffff10"/>
+        <path d="M330 150 Q350 120 400 130 Q450 140 470 170 Q480 210 440 240 Q420 280 410 300 Q395 260 380 230 Q350 200 330 150Z" fill="#ffffff10"/>
+        <path d="M425 252 Q400 200 372 196" fill="none" stroke="#ffb39f" stroke-width="2.5" stroke-dasharray="6 6"/>
+        <path d="M372 196 Q250 40 110 150" fill="none" stroke="#ffb39f" stroke-width="2.5" stroke-dasharray="6 6"/>
+        <g font-family="DM Sans" fill="#fff">
+          <circle cx="425" cy="252" r="9" fill="#f26b4f"/><circle cx="425" cy="252" r="16" fill="none" stroke="#f26b4f" stroke-opacity=".5"/>
+          <text x="425" y="288" text-anchor="middle" font-size="17" font-weight="600">Mumbai</text><text x="425" y="306" text-anchor="middle" font-size="13" fill="#9ccbc6">family home</text>
+          <circle cx="372" cy="196" r="9" fill="#f26b4f"/><circle cx="372" cy="196" r="16" fill="none" stroke="#f26b4f" stroke-opacity=".5"/>
+          <text x="352" y="180" text-anchor="end" font-size="17" font-weight="600">Dubai</text><text x="352" y="198" text-anchor="end" font-size="13" fill="#9ccbc6">where I grew up</text>
+          <circle cx="110" cy="150" r="9" fill="#f26b4f"/><circle cx="110" cy="150" r="16" fill="none" stroke="#f26b4f" stroke-opacity=".5"/>
+          <text x="110" y="230" text-anchor="middle" font-size="17" font-weight="600">Babson</text><text x="110" y="248" text-anchor="middle" font-size="13" fill="#9ccbc6">where I read this history</text>
+        </g>
+      </svg>
+    </div>
     <nav class="row" id="row" aria-label="Objects"></nav>
   </div>
 </header>
